@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Syntax Marathon: Tasks 301-400</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #2c3e50;
+            border-left: 8px solid #3498db;
+            padding-left: 15px;
+            margin-bottom: 10px;
+        }
+        .instruction {
+            background: #ebf5fb;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .badge {
+            background: #eee;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JavaScript Syntax Marathon</h1>
+    <h3>Tasks 301 - 400: Array Mastery</h3>
+    
+    <div class="instruction">
+        <p>Open the <strong>Browser Console</strong> (F12) to see the execution of everything from basic CRUD to complex data filtering and nested array logic.</p>
+    </div>
+
+    <div class="badge-grid">
+        <div class="badge">Basic CRUD</div>
+        <div class="badge">ES6 Methods (Map/Filter)</div>
+        <div class="badge">Nested Data</div>
+        <div class="badge">Real-world Collections</div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // Batch 31: Basic Array Operations (301-310)
+    // ==========================================
+
+    // 301. Create an array
+    const arr301 = ["Apple", "Banana", "Cherry"];
+    console.log("301:", arr301);
+
+    // 302. Access array elements
+    console.log("302: First element:", arr301[0]);
+
+    // 303. Update array element
+    arr301[1] = "Blueberry";
+    console.log("303: Updated:", arr301);
+
+    // 304. Find array length
+    console.log("304: Length:", arr301.length);
+
+    // 305. Add element using push (end)
+    arr301.push("Date");
+    console.log("305: Pushed:", arr301);
+
+    // 306. Remove element using pop (end)
+    arr301.pop();
+    console.log("306: Popped:", arr301);
+
+    // 307. Add element using unshift (start)
+    arr301.unshift("Apricot");
+    console.log("307: Unshifted:", arr301);
+
+    // 308. Remove element using shift (start)
+    arr301.shift();
+    console.log("308: Shifted:", arr301);
+
+    // 309. Loop through array
+    console.log("309: Loop results:");
+    arr301.forEach(item => console.log("- " + item));
+
+    // 310. Find max in array
+    const nums310 = [10, 45, 2, 99, 30];
+    console.log("310: Max:", Math.max(...nums310));
+
+
+    // ==========================================
+    // Batch 32: Manipulation & Sorting (311-325)
+    // ==========================================
+
+    // 311. Find min in array
+    console.log("311: Min:", Math.min(...nums310));
+
+    // 312. Sum of array elements
+    const sum312 = nums310.reduce((acc, curr) => acc + curr, 0);
+    console.log("312: Sum:", sum312);
+
+    // 313. Average of array
+    console.log("313: Avg:", sum312 / nums310.length);
+
+    // 314. Sort array ascending
+    console.log("314: Asc:", [...nums310].sort((a, b) => a - b));
+
+    // 315. Sort array descending
+    console.log("315: Desc:", [...nums310].sort((a, b) => b - a));
+
+    // 316. Reverse array
+    console.log("316: Reversed:", [...nums310].reverse());
+
+    // 317. Search element
+    console.log("317: Index of 45:", nums310.indexOf(45));
+
+    // 318. Count occurrences
+    const dups318 = [1, 2, 2, 3, 2];
+    const count318 = dups318.filter(x => x === 2).length;
+    console.log("318: Count of 2s:", count318);
+
+    // 319. Remove duplicates
+    const unique319 = [...new Set(dups318)];
+    console.log("319: Unique:", unique319);
+
+    // 320. Merge two arrays
+    const m1 = [1, 2], m2 = [3, 4];
+    console.log("320: Merged:", m1.concat(m2));
+
+    // 321. Slice array (subset)
+    console.log("321: Slice(1,3):", nums310.slice(1, 3));
+
+    // 322. Splice array (remove/add)
+    let temp322 = [1, 2, 3, 4];
+    temp322.splice(1, 1, "New");
+    console.log("322: Spliced:", temp322);
+
+    // 323. Copy array
+    const copy323 = [...arr301];
+    console.log("323: Copy:", copy323);
+
+    // 324. Compare arrays (shallow)
+    const compA = [1, 2], compB = [1, 2];
+    const isSame324 = compA.length === compB.length && compA.every((v, i) => v === compB[i]);
+    console.log("324: Same?", isSame324);
+
+    // 325. Check array empty
+    const empty325 = [];
+    console.log("325: Empty?", empty325.length === 0);
+
+
+    // ==========================================
+    // Batch 33: Transformation & ES6 (326-340)
+    // ==========================================
+
+    // 326. Convert string to array
+    const str326 = "Hello";
+    console.log("326: Array:", Array.from(str326));
+
+    // 327. Convert array to string
+    console.log("327: String:", [1, 2, 3].toString());
+
+    // 328. Join array elements
+    console.log("328: Joined:", ["A", "B"].join("-"));
+
+    // 329. Split string into array
+    console.log("329: Split:", "A,B,C".split(","));
+
+    // 330. Filter even numbers
+    console.log("330: Evens:", nums310.filter(n => n % 2 === 0));
+
+    // 331. Filter odd numbers
+    console.log("331: Odds:", nums310.filter(n => n % 2 !== 0));
+
+    // 332. Map array values (Double)
+    console.log("332: Doubled:", [1, 2, 3].map(n => n * 2));
+
+    // 333. Reduce array values (Product)
+    console.log("333: Product:", [1, 2, 3, 4].reduce((a, b) => a * b));
+
+    // 334. Find index of element
+    console.log("334:", ["a", "b"].findIndex(x => x === "b"));
+
+    // 335. Check element exists
+    console.log("335: Has 'Apple'?", arr301.includes("Apple"));
+
+    // 336. Remove specific element
+    let rem336 = [1, 2, 3];
+    rem336 = rem336.filter(x => x !== 2);
+    console.log("336: Removed 2:", rem336);
+
+    // 337. Insert element at position
+    let ins337 = [1, 3];
+    ins337.splice(1, 0, 2);
+    console.log("337: Inserted 2:", ins337);
+
+    // 338. Replace element
+    let rep338 = ["Old", "Old"];
+    rep338[0] = "New";
+    console.log("338:", rep338);
+
+    // 339. Clone array
+    const clone339 = Array.from([1, 2, 3]);
+    console.log("339:", clone339);
+
+    // 340. Flatten array
+    const flat340 = [1, [2, 3], [4]].flat();
+    console.log("340: Flat:", flat340);
+
+
+    // ==========================================
+    // Batch 34: Advanced & Object Arrays (341-355)
+    // ==========================================
+
+    // 341. Nested array access
+    const nest341 = [[10, 20], [30, 40]];
+    console.log("341: Access [1][0]:", nest341[1][0]);
+
+    // 342. Sum nested array
+    const sum342 = nest341.flat().reduce((a, b) => a + b);
+    console.log("342: Nested Sum:", sum342);
+
+    // 343. Find max in nested array
+    console.log("343: Nested Max:", Math.max(...nest341.flat()));
+
+    // 344. Count total elements (nested)
+    console.log("344: Total items:", nest341.flat().length);
+
+    // 345. Sort object array
+    const users345 = [{n: "Z", a: 20}, {n: "A", a: 30}];
+    console.log("345: Sorted by name:", [...users345].sort((a, b) => a.n.localeCompare(b.n)));
+
+    // 346. Filter object array
+    console.log("346: Age > 25:", users345.filter(u => u.a > 25));
+
+    // 347. Search object array
+    console.log("347: Find 'A':", users345.find(u => u.n === "A"));
+
+    // 348. Update object array
+    users345[0].a = 21;
+    console.log("348: Updated age:", users345[0]);
+
+    // 349. Delete object array item
+    users345.splice(0, 1);
+    console.log("349: Deleted item:", users345);
+
+    // 350. Student marks array
+    const marks350 = [85, 90, 78];
+    console.log("350 Marks:", marks350);
+
+    // 351. Employee salary array
+    const salaries351 = [5000, 6000, 4500];
+    console.log("351 Salaries:", salaries351);
+
+    // 352. Product price array
+    const prices352 = [19.99, 5.50, 100];
+    console.log("352 Prices:", prices352);
+
+    // 353. Shopping cart array
+    const cart353 = [{item: "Milk", qty: 2}, {item: "Bread", qty: 1}];
+    console.log("353 Cart:", cart353);
+
+    // 354. Attendance array (Binary)
+    const attend354 = [1, 0, 1, 1, 1];
+    console.log("354 Attendance:", attend354);
+
+    // 355. Scoreboard array
+    const scores355 = [100, 250, 180];
+    console.log("355 Scores:", scores355);
+
+
+    // ==========================================
+    // Batch 35: Real World Data Lists (356-375)
+    // ==========================================
+
+    // 356. Ranking array
+    const rank356 = ["Gold", "Silver", "Bronze"];
+    console.log("356:", rank356);
+
+    // 357. Grade array
+    const grades357 = ["A", "B", "A+", "C"];
+    console.log("357:", grades357);
+
+    // 358. Time table array
+    const tt358 = ["9AM Math", "11AM Physics"];
+    console.log("358:", tt358);
+
+    // 359. Contact list array
+    const contacts359 = ["John", "Jane", "Bob"];
+    console.log("359:", contacts359);
+
+    // 360. Email list array
+    const emails360 = ["a@x.com", "b@y.com"];
+    console.log("360:", emails360);
+
+    // 361. Mobile number array
+    const mobiles361 = ["9876543210", "1234567890"];
+    console.log("361:", mobiles361);
+
+    // 362. City list array
+    const cities362 = ["London", "New York", "Tokyo"];
+    console.log("362:", cities362);
+
+    // 363. Country list array
+    const countries363 = ["USA", "India", "UK"];
+    console.log("363:", countries363);
+
+    // 364. Language list array
+    const langs364 = ["JS", "Python", "Go"];
+    console.log("364:", langs364);
+
+    // 365. Subject list array
+    const subs365 = ["English", "Science"];
+    console.log("365:", subs365);
+
+    // 366. Exam result array
+    const results366 = ["Pass", "Pass", "Fail"];
+    console.log("366:", results366);
+
+    // 367. Feedback rating array (1-5)
+    const ratings367 = [5, 4, 3, 5];
+    console.log("367 Avg Rating:", ratings367.reduce((a,b)=>a+b)/ratings367.length);
+
+    // 368. Review array
+    const reviews368 = ["Great!", "Okay", "Bad"];
+    console.log("368:", reviews368);
+
+    // 369. Comment array
+    const comments369 = [{user: "me", text: "hi"}];
+    console.log("369:", comments369);
+
+    // 370. Notification array
+    const notify370 = ["New login", "Payment success"];
+    console.log("370:", notify370);
+
+    // 371. Todo list array
+    const todos371 = ["Code", "Eat", "Sleep"];
+    console.log("371:", todos371);
+
+    // 372. Wishlist array
+    const wish372 = ["PS5", "Laptop"];
+    console.log("372:", wish372);
+
+    // 373. Order history array
+    const orders373 = ["#101", "#102"];
+    console.log("373:", orders373);
+
+    // 374. Transaction array
+    const trans374 = [-50, 200, -10];
+    console.log("374 Net:", trans374.reduce((a,b)=>a+b));
+
+    // 375. Invoice array
+    const inv375 = ["INV-001", "INV-002"];
+    console.log("375:", inv375);
+
+
+    // ==========================================
+    // Batch 36: System & Tech Data (376-400)
+    // ==========================================
+
+    // 376. Expense tracker array
+    const exp376 = [{cat: "Food", amt: 10}];
+    console.log("376:", exp376);
+
+    // 377. Income tracker array
+    const inc377 = [5000, 200];
+    console.log("377:", inc377);
+
+    // 378. Budget array
+    const bud378 = [1000, 2000];
+    console.log("378:", bud378);
+
+    // 379. Report array
+    const rep379 = ["Monthly", "Weekly"];
+    console.log("379:", rep379);
+
+    // 380. Log array
+    const log380 = ["10:00 - Server Start", "10:05 - User Login"];
+    console.log("380:", log380);
+
+    // 381. Error array
+    const err381 = ["404 Not Found", "500 Internal Error"];
+    console.log("381:", err381);
+
+    // 382. Warning array
+    const warn382 = ["Low Memory", "Deprecation"];
+    console.log("382:", warn382);
+
+    // 383. Success message array
+    const succ383 = ["Saved", "Updated"];
+    console.log("383:", succ383);
+
+    // 384. Permission array
+    const perm384 = ["Read", "Write", "Execute"];
+    console.log("384:", perm384);
+
+    // 385. Role array
+    const roles385 = ["Admin", "Editor", "Viewer"];
+    console.log("385:", roles385);
+
+    // 386. User array
+    const users386 = ["user1", "user2"];
+    console.log("386:", users386);
+
+    // 387. Admin array
+    const admins387 = ["admin_root"];
+    console.log("387:", admins387);
+
+    // 388. Session array
+    const sess388 = ["sid_992", "sid_881"];
+    console.log("388:", sess388);
+
+    // 389. Token array
+    const tokens389 = ["jwt_abc", "jwt_xyz"];
+    console.log("389:", tokens389);
+
+    // 390. API response array (mock)
+    const api390 = { status: 200, data: [1, 2, 3] };
+    console.log("390 Data:", api390.data);
+
+    // 391. JSON data array
+    const json391 = JSON.parse('[{"id":1}]');
+    console.log("391:", json391);
+
+    // 392. CSV data array (simulated)
+    const csv392 = "id,name\n1,John".split("\n").map(r => r.split(","));
+    console.log("392:", csv392);
+
+    // 393. Excel data array (mock)
+    const excel393 = [["Sheet1"], ["Row1", "Data"]];
+    console.log("393:", excel393);
+
+    // 394. Chart data array
+    const chart394 = [10, 20, 15, 25];
+    console.log("394:", chart394);
+
+    // 395. Graph data array (Edge list)
+    const graph395 = [[0,1], [1,2]];
+    console.log("395:", graph395);
+
+    // 396. Analytics data array
+    const analyt396 = [{view: 100, date: "2023-01"}];
+    console.log("396:", analyt396);
+
+    // 397. Performance data array
+    const perf397 = [12.5, 11.2, 14.0]; // ms
+    console.log("397:", perf397);
+
+    // 398. History data array
+    const hist398 = ["v1.0", "v1.1"];
+    console.log("398:", hist398);
+
+    // 399. Backup data array
+    const back399 = ["bk_mon", "bk_tue"];
+    console.log("399:", back399);
+
+    // 400. Restore data array
+    const rest400 = ["bk_mon"];
+    console.log("400: Restoring from", rest400[0]);
+
+</script>
+
+</body>
+</html>

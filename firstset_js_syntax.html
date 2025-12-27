@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>001-050 JS Syntax Marathon</title>
+</head>
+<body>
+    <h1>Check Console Log Window</h1>
+    <p>It contains ouput for the following...</p>
+    <ol>
+        <li>Basic Arithmetic Operators(1-7)</li>
+        <li>Assignment Operators (8-11)</li>
+        <li>Comparison Operators (12-19)</li>
+        <li>Logical Operators & Parity (20-25)</li>
+        <li>Decisions, Math & Swapping (26-34)</li>
+        <li>Bitwise Operators (35-39)</li>
+        <li>Calculations & Conversions (40-50)</li>
+        <li>Logical Checks & Validation (51-60)</li>
+        <li>Conditions & Math Logic (61-70)</li>
+        <li>Performance & Bills (71-80)</li>
+        <li>Utilities & Finances (81-90)</li>
+        <li>E-Commerce & Final Results (91-100)</li>    
+    </ol>
+
+    
+    <script>
+       // 1. Addition of two numbers using the plus (+) operator
+        console.log("Task 1: Addition of two numbers (10 + 5):", 10 + 5); 
+
+        // 2. Subtraction of two numbers using the minus (-) operator
+        console.log("Task 2: Subtraction of two numbers (10 - 5):", 10 - 5);
+
+        // 3. Multiplication of two numbers using the asterisk (*) operator
+        console.log("Task 3: Multiplication of two numbers (10 * 5):", 10 * 5);
+
+        // 4. Division of one number by another using the slash (/) operator
+        console.log("Task 4: Division of two numbers (10 / 5):", 10 / 5);
+
+        // 5. Finding the remainder of a division using the modulus (%) operator
+        console.log("Task 5: Remainder of 10 divided by 3:", 10 % 3);
+
+        // 6. Increasing a numeric value by one using the increment (++) operator
+        let count = 5;
+        count++;
+        console.log("Task 6: Incremented value of 5:", count);
+
+        // 7. Decreasing a numeric value by one using the decrement (--) operator
+        let stock = 10;
+        stock--;
+        console.log("Task 7: Decremented value of 10:", stock);
+
+        // 8. Adding a value to a variable and reassigning the result using +=
+        let a = 10; a += 5;
+        console.log("Task 8: Result of 10 += 5:", a);
+
+        // 9. Subtracting a value from a variable and reassigning the result using -=
+        let b = 10; b -= 5;
+        console.log("Task 9: Result of 10 -= 5:", b);
+
+        // 10. Multiplying a variable by a value and reassigning the result using *=
+        let c = 10; c *= 5;
+        console.log("Task 10: Result of 10 *= 5:", c);
+
+        // 11. Dividing a variable by a value and reassigning the result using /=
+        let d = 10; d /= 5;
+        console.log("Task 11: Result of 10 /= 5:", d);
+
+        // 12. Loose equality comparison (checks value only) using ==
+        console.log("Task 12: Loose equality (5 == '5'):", 5 == '5');
+
+        // 13. Strict equality comparison (checks value and type) using ===
+        console.log("Task 13: Strict equality (5 === '5'):", 5 === '5');
+
+        // 14. Inequality comparison (checks if values are different) using !=
+        console.log("Task 14: Inequality (10 != 5):", 10 != 5);
+
+        // 15. Strict inequality comparison (checks value and type) using !==
+        console.log("Task 15: Strict inequality (10 !== '10'):", 10 !== '10');
+
+        // 16. Checking if the left value is greater than the right using >
+        console.log("Task 16: Greater than (10 > 5):", 10 > 5);
+
+        // 17. Checking if the left value is less than the right using <
+        console.log("Task 17: Less than (10 < 20):", 10 < 20);
+
+        // 18. Checking if the left value is greater than or equal to the right using >=
+        console.log("Task 18: Greater than or equal (10 >= 10):", 10 >= 10);
+
+        // 19. Checking if the left value is less than or equal to the right using <=
+        console.log("Task 19: Less than or equal (5 <= 10):", 5 <= 10);
+
+        // 20. Checking if both conditions are true using Logical AND (&&)
+        console.log("Task 20: Logical AND (true && false):", true && false);
+
+        // 21. Checking if at least one condition is true using Logical OR (||)
+        console.log("Task 21: Logical OR (true || false):", true || false);
+
+        // 22. Inverting a boolean value using Logical NOT (!)
+        console.log("Task 22: Logical NOT (!true):", !true);
+
+        // 23. Using modulus to check if a number is divisible by 2 (Even)
+        let num = 4;
+        console.log("Task 23: Is 4 an even number?", num % 2 === 0);
+
+        // 24. Using modulus to check if a number has a remainder when divided by 2 (Odd)
+        let num2 = 7;
+        console.log("Task 24: Is 7 an odd number?", num2 % 2 !== 0);
+
+        // 25. Combining two or more strings into one using the + operator
+        console.log("Task 25: Concatenating strings:", "Hello" + " " + "World");
+
+        // 26. Simplified if-else logic using the ternary operator (condition ? true : false)
+        let age = 20;
+        let status = (age >= 18) ? "Adult" : "Minor";
+        console.log("Task 26: Ternary operator result:", status);
+
+        // 27. Finding the highest value among arguments using Math.max()
+        console.log("Task 27: Maximum of 10 and 20:", Math.max(10, 20));
+
+        // 28. Finding the lowest value among arguments using Math.min()
+        console.log("Task 28: Minimum of 10 and 20:", Math.min(10, 20));
+
+        // 29. Exchanging values of two variables using array destructuring
+        let x = 1, y = 2;
+        [x, y] = [y, x];
+        console.log("Task 29: Swapped values of x and y:", x, y);
+
+        // 30. Checking if a number is greater than zero
+        let nums = 5;
+        console.log("Task 30: Is 5 positive?", nums > 0);
+
+        // 31. Checking if a number is less than zero
+        let m = -5;
+        console.log("Task 31: Is -5 negative?", m < 0);
+
+        // 32. Checking if a number is exactly equal to zero
+        let z = 0;
+        console.log("Task 32: Is the value zero?", z === 0);
+
+        // 33. Comparing two string literals for equality
+        console.log("Task 33: Comparing 'Apple' and 'Apple':", "Apple" === "Apple");
+
+        // 34. Comparing two boolean values
+        console.log("Task 34: Is true equal to false?", true === false);
+
+        // 35. Comparing bits of two numbers and returning 1 if both are 1 using Bitwise AND (&)
+        console.log("Task 35: Bitwise AND (5 & 1):", 5 & 1);
+
+        // 36. Comparing bits and returning 1 if at least one is 1 using Bitwise OR (|)
+        console.log("Task 36: Bitwise OR (5 | 1):", 5 | 1);
+
+        // 37. Comparing bits and returning 1 if only one is 1 using Bitwise XOR (^)
+        console.log("Task 37: Bitwise XOR (5 ^ 1):", 5 ^ 1);
+
+        // 38. Shifting bits to the left and filling with zeros using Left Shift (<<)
+        console.log("Task 38: Left shift (5 << 1):", 5 << 1);
+
+        // 39. Shifting bits to the right using Right Shift (>>)
+        console.log("Task 39: Right shift (5 >> 1):", 5 >> 1);
+
+        // 40. Summing elements and dividing by the count to find the average
+        let scores = [10, 20, 30];
+        let avg = (scores[0] + scores[1] + scores[2]) / 3;
+        console.log("Task 40: Average of 10, 20, 30:", avg);
+
+        // 41. Calculating the ratio of two numbers as a part of 100
+        let total = 500, obtained = 450;
+        console.log("Task 41: Percentage:", (obtained / total) * 100 + "%");
+
+        // 42. Deducting a percentage from a price to find the final cost
+        let price = 1000, disc = 10;
+        console.log("Task 42: Price after 10% discount:", price - (price * disc / 100));
+
+        // 43. Adding extra earnings to a base pay
+        let base = 50000, bonus = 5000;
+        console.log("Task 43: Total Salary calculation:", base + bonus);
+
+        // 44. Calculating a portion of income to be paid as tax (15%)
+        let income = 60000;
+        console.log("Task 44: Tax amount on 60,000:", income * 0.15);
+
+        // 45. Multiplying electricity units by a fixed rate
+        let units = 150, rate = 5;
+        console.log("Task 45: Electricity bill total:", units * rate);
+
+        // 46. Calculating interest using (Principal * Rate * Time) / 100
+        let P = 1000, R = 5, T = 2;
+        console.log("Task 46: Simple Interest:", (P * R * T) / 100);
+
+        // 47. Calculating interest on principal plus accumulated interest
+        let prin = 1000, r = 0.05, t = 2, n = 1;
+        let amount = prin * Math.pow((1 + r/n), n * t);
+        console.log("Task 47: Compound Interest total amount:", amount.toFixed(2));
+
+        // 48. Multiplying a currency amount by an exchange rate
+        let usd = 10, rateUSD = 83;
+        console.log("Task 48: Currency conversion (10 USD to INR):", usd * rateUSD);
+
+        // 49. Converting Celsius to Fahrenheit using the standard formula
+        let celsius = 30;
+        console.log("Task 49: 30°C in Fahrenheit:", (celsius * 9/5) + 32);
+
+        // 50. Calculating Body Mass Index using weight and height
+        let weight = 70, height = 1.75;
+        let bmi = (weight / (height * height)).toFixed(2);
+        console.log("Task 50: BMI Calculation:", +bmi );
+        if(bmi < 18.5) {
+            console.log("You are Underweight");
+        } else if(bmi >= 30) {
+            console.log("You are Obese");
+        } else {
+            console.log("You are Pre-Obese");
+        }
+
+        // 51. Voting eligibility check (Age must be 18 or older)
+        let voterAge = 19;
+        console.log("Task 51: Eligible to vote?", voterAge >= 18);
+
+        // 52. Login validation logic (Username and Password match)
+        let user = "admin", pass = "123";
+        console.log("Task 52: Login Success?", user === "admin" && pass === "123");
+
+        // 53. Password match validation (Primary and Confirmation match)
+        let p1 = "secure", p2 = "secure";
+        console.log("Task 53: Passwords match?", p1 === p2);
+
+        // 54. Age comparison (Is person A older than person B)
+        let ageA = 25, ageB = 22;
+        console.log("Task 54: Is A older than B?", ageA > ageB);
+
+        // 55. Profit or loss calculation (Selling Price - Cost Price)
+        let sp = 150, cp = 120;
+        console.log("Task 55: Profit/Loss:", sp - cp);
+        if(sp > cp) {
+            console.log("Profit");
+        } else {
+            console.log("Loss");
+        }
+
+        // 56. Grade calculation logic (Score based result)
+        let mark = 85;
+        let grade = mark > 90 ? 'A' : mark > 80 ? 'B' : 'C';
+        console.log("Task 56: Grade:", grade);
+
+        // 57. Operator precedence demo (Multiplication happens before addition)
+        console.log("Task 57: Precedence (2 + 3 * 4):", 2 + 3 * 4);
+
+        // 58. Nullish coalescing operator (Returns right side if left is null/undefined)
+        let input = null;
+        console.log("Task 58: Fallback value:", input ?? "Default");
+
+        // 59. Optional chaining usage (Safe property access)
+        let obj = { data: { id: 1 } };
+        console.log("Task 59: Optional chaining:", obj?.data?.id);
+
+        // 60. Compare array length
+        let arr = [1, 2, 3];
+        console.log("Task 60: Is array length 3?", arr.length === 3);
+
+        // 62. Find larger of three numbers
+        let n1 = 10, n2 = 30, n3 = 20;
+        console.log("Task 62: Largest of three:", Math.max(n1, n2, n3));
+
+        // 63. Validate mobile number length (Typically 10 digits)
+        let phone = "9876543210";
+        console.log("Task 63: Valid phone length?", phone.length === 10);
+
+        // 64. Validate PIN number (Typically 4 or 6 digits)
+        let pin = "1234";
+        console.log("Task 64: Valid PIN?", pin.length === 4 || pin.length === 6);
+
+        // 65. Check leap year logic (Divisible by 4 and not 100, or by 400)
+        let year = 2024;
+        let isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+        console.log("Task 65: Is 2024 a leap year?", isLeap);
+
+        // 66. Check if number is divisible by 5
+        console.log("Task 66: Is 25 divisible by 5?", 25 % 5 === 0);
+
+        // 67. Check if number is divisible by 10
+        console.log("Task 67: Is 100 divisible by 10?", 100 % 10 === 0);
+
+        // 68. Simple calculator logic (Using a switch or basic logic)
+        let op = "+", val1 = 10, val2 = 5;
+        let res = op === "+" ? val1 + val2 : val1 - val2;
+        console.log("Task 68: Calculator Add result:", res);
+
+        // 69. EMI calculation (Basic placeholder formula)
+        let loan = 100000, ir = 10, months = 12;
+        console.log("Task 69: Monthly EMI estimate:", (loan + (loan * ir / 100)) / months);
+
+        // 70. Shopping cart total
+        let items = [100, 200, 300];
+        console.log("Task 70: Cart Total:", items[0] + items[1] + items[2]);
+
+        // 71. Attendance percentage
+        let totalDays = 200, present = 180;
+        console.log("Task 71: Attendance %:", (present / totalDays) * 100);
+
+        // 72. Student result calculation (Pass if marks > 40)
+        let stdMark = 45;
+        console.log("Task 72: Pass status:", stdMark > 40 ? "Pass" : "Fail");
+
+        // 73. Compare two dates (Check if d1 is before d2)
+        let d1 = new Date("2023-01-01"), d2 = new Date();
+        console.log("Task 73: Is d1 earlier than now?", d1 < d2);
+
+        // 74. Validate email length (Basic sanity check)
+        let email = "test@example.com";
+        console.log("Task 74: Email length valid?", email.length > 5);
+
+        // 75. Calculate speed (Distance / Time)
+        let dist = 100, timeVal = 2;
+        console.log("Task 75: Speed (km/h):", dist / timeVal);
+
+        // 76. Calculate distance (Speed * Time)
+        let speedVal = 50, tVal = 3;
+        console.log("Task 76: Distance (km):", speedVal * tVal);
+
+        // 77. Calculate time (Distance / Speed)
+        console.log("Task 77: Time (h):", 200 / 50);
+
+        // 78. Loan eligibility check (Salary > 30000)
+        let salary = 35000;
+        console.log("Task 78: Eligible for loan?", salary > 30000);
+
+        // 79. Insurance premium logic (Higher for older age)
+        let userAge = 40;
+        console.log("Task 79: Premium rate:", userAge > 30 ? 500 : 300);
+
+        // 80. Calculate overtime pay (Hours * Rate)
+        let otHours = 5, otRate = 20;
+        console.log("Task 80: OT Pay:", otHours * otRate);
+
+        // 81. Electricity unit calculation (Fixed blocks)
+        let usedUnits = 250;
+        console.log("Task 81: Billing Units:", usedUnits);
+
+        // 82. Water bill calculation
+        let liters = 1000, waterRate = 0.02;
+        console.log("Task 82: Water Bill:", liters * waterRate);
+
+        // 83. Internet bill calculation (Plan + Tax)
+        let plan = 50, taxRate = 0.1;
+        console.log("Task 83: Internet Bill:", plan + (plan * taxRate));
+
+        // 84. Compare username and password for identity check
+        let uName = "bob", uPass = "secret";
+        console.log("Task 84: Auth Match?", uName === "bob" && uPass === "secret");
+
+        // 85. OTP validation (Numeric match)
+        let sentOTP = 1234, enteredOTP = 1234;
+        console.log("Task 85: OTP Valid?", sentOTP === enteredOTP);
+
+        // 86. Age group classification
+        let pAge = 15;
+        console.log("Task 86: Age group:", pAge < 13 ? "Child" : pAge < 20 ? "Teen" : "Adult");
+
+        // 87. Fuel consumption calculation (KM / Liters)
+        let km = 500, fuel = 40;
+        console.log("Task 87: Mileage (km/l):", km / fuel);
+
+        // 88. Net salary calculation (Gross - Tax)
+        let gross = 5000, taxAmt = 500;
+        console.log("Task 88: Net Salary:", gross - taxAmt);
+
+        // 89. Bonus calculation (10% of gross)
+        console.log("Task 89: Bonus:", gross * 0.1);
+
+        // 90. Fine calculation (Days late * rate)
+        let daysLate = 3;
+        console.log("Task 90: Fine Amount:", daysLate * 10);
+
+        // 91. Library late fee calculation
+        let bookLateDays = 5;
+        console.log("Task 91: Library Fee:", bookLateDays * 2);
+
+        // 92. GST calculation (18% on price)
+        let itemPrice = 200;
+        console.log("Task 92: GST Amount:", itemPrice * 0.18);
+
+        // 93. Tip calculation (15% tip)
+        let billAmt = 50;
+        console.log("Task 93: Tip:", billAmt * 0.15);
+
+        // 94. Delivery charge calculation (Free if bill > 500)
+        let cartVal = 600;
+        console.log("Task 94: Delivery Fee:", cartVal > 500 ? 0 : 50);
+
+        // 95. Product price comparison
+        let p1Price = 100, p2Price = 120;
+        console.log("Task 95: Cheaper product price:", Math.min(p1Price, p2Price));
+
+        // 96. Bill split calculation (Total / People)
+        let totalBill = 150, people = 3;
+        console.log("Task 96: Each person pays:", totalBill / people);
+
+        // 97. Score comparison (Winner check)
+        let s1 = 10, s2 = 12;
+        console.log("Task 97: Higher Score:", Math.max(s1, s2));
+
+        // 98. Exam rank calculation (Basic mock)
+        let totalMark = 480;
+        console.log("Task 98: High Rank Eligibility?", totalMark > 450);
+
+        // 99. Marks percentage (Obtained / Max * 100)
+        let got = 80, maxVal = 100;
+        console.log("Task 99: Mark %:", (got / maxVal) * 100);
+
+        // 100. Final result calculation (Aggregate check)
+        let avgMark = 75;
+        console.log("Task 100: Overall Result:", avgMark >= 50 ? "Passed" : "Failed");
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Syntax Marathon: Tasks 401-500</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-light: #f3f4f6;
+            --card-light: #ffffff;
+            --text-light: #1f2937;
+            --accent: #f59e0b;
+            
+            --bg-dark: #111827;
+            --card-dark: #1f2937;
+            --text-dark: #f9fafb;
+            --border-dark: #374151;
+        }
+
+        * { box-sizing: border-box; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        body.dark-mode {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary); }
+        .dark-mode h1 { color: #818cf8; }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .section {
+            background: var(--card-light);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .dark-mode .section {
+            background: var(--card-dark);
+            border-color: var(--border-dark);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Controls */
+        .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+
+        button {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button:hover { background: #f9fafb; border-color: #9ca3af; }
+        
+        button.btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+        button.btn-primary:hover { background: var(--primary-hover); }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        .dark-mode input {
+            background: #374151;
+            border-color: #4b5563;
+            color: white;
+        }
+
+        /* Playground Elements */
+        .box {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px dashed #cbd5e1;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .dark-mode .box { background: #111827; border-color: #4b5563; }
+
+        .progress-container {
+            width: 100%;
+            background: #e5e7eb;
+            height: 12px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #3b82f6);
+            transition: width 0.1s linear;
+        }
+
+        /* Modal */
+        #modalOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        #modal {
+            background: var(--card-light);
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+        }
+        .dark-mode #modal { background: var(--card-dark); color: white; }
+
+        /* Tabs */
+        .tab-buttons { display: flex; gap: 4px; margin-bottom: 10px; }
+        .tab-content { padding: 15px; background: #f3f4f6; border-radius: 8px; }
+        .dark-mode .tab-content { background: #111827; }
+        .hidden { display: none; }
+
+        .success-msg { color: #10b981; font-weight: bold; }
+        .error-msg { color: #ef4444; }
+
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            transform: translateY(100px);
+            transition: transform 0.3s;
+        }
+        #toast.show { transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<div id="modalOverlay">
+    <div id="modal">
+        <h3>Task 475: Modal Component</h3>
+        <p>This is a custom modal window powered by DOM manipulation.</p>
+        <button class="btn-primary" onclick="closeModal()">Close (476)</button>
+    </div>
+</div>
+
+<div id="toast">Task Executed Successfully!</div>
+
+<div class="container">
+    <header>
+        <h1>DOM Manipulation</h1>
+        <p>Tasks 401 - 500: An interactive JavaScript Syntax Marathon</p>
+        <button class="btn-primary" onclick="toggleDarkMode()">Toggle Theme (442)</button>
+    </header>
+
+    <div class="grid">
+        <!-- 401-410: Basic Manipulation -->
+        <div class="section">
+            <h2>401-410: Content & Styling</h2>
+            <div id="textTarget" class="box">Original Target Text</div>
+            <div class="controls">
+                <button onclick="changeText()">Text (401)</button>
+                <button onclick="changeColor()">Color (402)</button>
+                <button onclick="changeBg()">BG (403)</button>
+                <button onclick="triggerToast('Custom Toast (404)')">Toast (404)</button>
+                <button onclick="hideElement()">Hide (405)</button>
+                <button onclick="showElement()">Show (406)</button>
+                <button onclick="toggleElement()">Toggle (407)</button>
+            </div>
+            <div class="controls">
+                <input type="text" id="inputField" placeholder="Enter text...">
+                <button onclick="getVal()">Log Val (408)</button>
+                <button onclick="setVal()">Set (409)</button>
+                <button onclick="clearVal()">Clear (410)</button>
+            </div>
+        </div>
+
+        <!-- 411-430: Forms & Images -->
+        <div class="section">
+            <h2>411-430: Forms & Controls</h2>
+            <div class="box" style="align-items: center;">
+                <!-- Updated image source to a reliable placeholder service -->
+                <img id="myImg" src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=100&h=100&fit=crop" alt="JS Style" style="border-radius: 8px; margin-bottom: 10px; width: 60px; height: 60px; object-fit: cover;">
+                <button id="stateBtn">Target Button</button>
+            </div>
+            <div class="controls">
+                <button onclick="enableBtn()">Enable (411)</button>
+                <button onclick="disableBtn()">Disable (412)</button>
+                <button onclick="changeImg()">Image (413)</button>
+                <button onclick="changeFont()">Size (414)</button>
+                <button onclick="changeFamily()">Font (415)</button>
+            </div>
+            <div class="controls">
+                <input type="password" id="passInput" placeholder="Password visibility...">
+                <button onclick="togglePass()">Show/Hide (422)</button>
+            </div>
+            <div id="hoverBox" class="box" onmouseover="onHover()" onmouseout="offHover()" style="text-align: center; border-style: solid;">
+                417: Hover Me
+            </div>
+        </div>
+
+        <!-- 431-450: Logic & Time -->
+        <div class="section">
+            <h2>431-450: Logic & Time</h2>
+            <div class="box" style="text-align: center;">
+                <div style="font-size: 1.5rem; font-weight: bold;" id="countVal">0</div>
+                <div class="controls" style="justify-content: center;">
+                    <button onclick="inc()">+</button>
+                    <button onclick="dec()">-</button>
+                    <button onclick="res()">Reset</button>
+                </div>
+            </div>
+            <div class="box">
+                <div id="calcResult" style="margin-bottom: 10px; font-weight: bold;">Result: 0</div>
+                <div style="display: flex; gap: 5px;">
+                    <input type="number" id="num1" placeholder="N1" style="margin:0">
+                    <input type="number" id="num2" placeholder="N2" style="margin:0">
+                </div>
+                <div class="controls">
+                    <button onclick="doCalc('+')">+</button>
+                    <button onclick="doCalc('-')">-</button>
+                    <button onclick="doCalc('*')">×</button>
+                    <button onclick="doCalc('/')">÷</button>
+                </div>
+            </div>
+            <div class="controls" style="justify-content: space-between; align-items: center;">
+                <span id="clockDisplay" style="font-family: monospace; font-size: 1.2rem;">00:00:00</span>
+                <button onclick="showDateTime()">Alert Date (446)</button>
+            </div>
+        </div>
+
+        <!-- 451-470: Advanced Visuals -->
+        <div class="section">
+            <h2>451-470: Dynamics</h2>
+            <input type="text" id="wordInput" oninput="countChars()" placeholder="Type to count chars/words...">
+            <div id="charCount" style="font-size: 0.85rem; opacity: 0.8;">Chars: 0 | Words: 0</div>
+            
+            <div class="progress-container"><div id="progressBar"></div></div>
+            <div class="controls">
+                <button onclick="moveProgress()">Run Loader (462)</button>
+                <button onclick="resetProgress()">Reset Bar</button>
+            </div>
+
+            <div class="box">
+                <div id="stopwatch" style="font-size: 1.2rem; margin-bottom: 5px;">00:00:00.0</div>
+                <div class="controls">
+                    <button id="swBtn" onclick="toggleSW()">Start Stopwatch</button>
+                    <button onclick="resetSW()">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 471-500: UI Components -->
+        <div class="section">
+            <h2>471-500: Components</h2>
+            <div class="controls">
+                <button class="btn-primary" onclick="openModal()" style="width: 100%;">Launch Modal (475)</button>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <div class="tab-buttons">
+                    <button onclick="showTab(1)">Tab 1</button>
+                    <button onclick="showTab(2)">Tab 2</button>
+                </div>
+                <div id="tab1" class="tab-content">Content Block 1 (482)</div>
+                <div id="tab2" class="tab-content hidden">Content Block 2 (482)</div>
+            </div>
+
+            <div class="controls" style="margin-top: 20px;">
+                <button onclick="window.scrollTo({top:0, behavior:'smooth'})">Scroll Top (490)</button>
+                <button onclick="location.reload()" style="background: #fee2e2; color: #b91c1c; border:none;">Hard Reload (500)</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Utility for Feedback
+    function triggerToast(msg = "Action Performed!") {
+        const t = document.getElementById('toast');
+        t.innerText = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // 401-410: Basic Logic
+    function changeText() { document.getElementById('textTarget').innerText = "Hello JavaScript!"; triggerToast("401"); }
+    function changeColor() { document.getElementById('textTarget').style.color = "#4f46e5"; triggerToast("402"); }
+    function changeBg() { document.getElementById('textTarget').style.backgroundColor = "#e0e7ff"; triggerToast("403"); }
+    function hideElement() { document.getElementById('textTarget').style.visibility = "hidden"; triggerToast("405"); }
+    function showElement() { document.getElementById('textTarget').style.visibility = "visible"; triggerToast("406"); }
+    function toggleElement() { 
+        const el = document.getElementById('textTarget');
+        el.style.display = (el.style.display === "none") ? "flex" : "none";
+        triggerToast("407");
+    }
+    function getVal() { console.log("Input Value:", document.getElementById('inputField').value); triggerToast("Value Logged"); }
+    function setVal() { document.getElementById('inputField').value = "Auto-filled!"; triggerToast("409"); }
+    function clearVal() { document.getElementById('inputField').value = ""; triggerToast("410"); }
+
+    // 411-430: Forms/Images
+    function enableBtn() { document.getElementById('stateBtn').disabled = false; triggerToast("411"); }
+    function disableBtn() { document.getElementById('stateBtn').disabled = true; triggerToast("412"); }
+    
+    // 413: Change image source with high-quality alternatives
+    function changeImg() { 
+        const img = document.getElementById('myImg');
+        const altImg = "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=100&h=100&fit=crop";
+        const origImg = "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=100&h=100&fit=crop";
+        
+        img.src = img.src === origImg ? altImg : origImg;
+        triggerToast("413");
+    }
+    
+    function changeFont() { document.getElementById('textTarget').style.fontSize = "22px"; triggerToast("414"); }
+    function changeFamily() { document.getElementById('textTarget').style.fontFamily = "monospace"; triggerToast("415"); }
+    function onHover() { document.getElementById('hoverBox').style.borderColor = "var(--primary)"; }
+    function offHover() { document.getElementById('hoverBox').style.borderColor = "#cbd5e1"; }
+    function togglePass() {
+        const p = document.getElementById('passInput');
+        p.type = p.type === "password" ? "text" : "password";
+        triggerToast("422");
+    }
+
+    // 431-450: Logic
+    let count = 0;
+    function inc() { count++; updateCounter(); }
+    function dec() { count--; updateCounter(); }
+    function res() { count = 0; updateCounter(); }
+    function updateCounter() { document.getElementById('countVal').innerText = count; }
+
+    function doCalc(op) {
+        let n1 = Number(document.getElementById('num1').value);
+        let n2 = Number(document.getElementById('num2').value);
+        let res = 0;
+        switch(op) {
+            case '+': res = n1 + n2; break;
+            case '-': res = n1 - n2; break;
+            case '*': res = n1 * n2; break;
+            case '/': res = n2 !== 0 ? (n1 / n2).toFixed(2) : "Error"; break;
+        }
+        document.getElementById('calcResult').innerText = "Result: " + res;
+    }
+
+    // 442: Theme
+    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+    
+    // 446: Date/Clock
+    function showDateTime() { 
+        const d = new Date().toLocaleString();
+        const msg = document.createElement('div');
+        msg.className = 'box success-msg';
+        msg.innerText = d;
+        document.getElementById('clockDisplay').parentElement.appendChild(msg);
+        setTimeout(() => msg.remove(), 3000);
+    }
+
+    setInterval(() => {
+        document.getElementById('clockDisplay').innerText = new Date().toLocaleTimeString();
+    }, 1000);
+
+    // 449: Stopwatch
+    let swActive = false;
+    let swTime = 0;
+    let swInterval;
+    function toggleSW() {
+        if (!swActive) {
+            swActive = true;
+            document.getElementById('swBtn').innerText = "Stop Stopwatch";
+            swInterval = setInterval(() => {
+                swTime += 0.1;
+                document.getElementById('stopwatch').innerText = swTime.toFixed(1) + "s";
+            }, 100);
+        } else {
+            swActive = false;
+            document.getElementById('swBtn').innerText = "Start Stopwatch";
+            clearInterval(swInterval);
+        }
+    }
+    function resetSW() {
+        swTime = 0;
+        document.getElementById('stopwatch').innerText = "0.0s";
+    }
+
+    // 462: Progress
+    let isMoving = false;
+    function moveProgress() {
+        if (isMoving) return;
+        isMoving = true;
+        let w = 0;
+        const bar = document.getElementById('progressBar');
+        const interval = setInterval(() => {
+            if (w >= 100) {
+                clearInterval(interval);
+                isMoving = false;
+                triggerToast("Complete! (462)");
+            } else {
+                w++;
+                bar.style.width = w + "%";
+            }
+        }, 30);
+    }
+    function resetProgress() { document.getElementById('progressBar').style.width = "0%"; }
+
+    // 438: Counters
+    function countChars() {
+        const val = document.getElementById('wordInput').value;
+        const words = val.trim() === "" ? 0 : val.trim().split(/\s+/).length;
+        document.getElementById('charCount').innerText = `Chars: ${val.length} | Words: ${words}`;
+    }
+
+    // 475: Modal
+    function openModal() { document.getElementById('modalOverlay').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modalOverlay').style.display = 'none'; }
+
+    // 482: Tabs
+    function showTab(n) {
+        document.getElementById('tab1').classList.toggle('hidden', n !== 1);
+        document.getElementById('tab2').classList.toggle('hidden', n !== 2);
+        triggerToast(`Tab ${n} active`);
+    }
+
+    console.log("Marathon Engine Loaded: Tasks 401-500 initialized.");
+</script>
+</body>
+</html>

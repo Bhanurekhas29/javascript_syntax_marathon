@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Syntax Marathon: Tasks 101-200</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .instruction {
+            background: #e7f3fe;
+            border-left: 5px solid #2196F3;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        code {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JavaScript Syntax Marathon</h1>
+    <h3>Tasks 101 - 200: Conditionals</h3>
+    
+    <div class="instruction">
+        <p><strong>Note:</strong> All task outputs are printed to the <strong>Browser Console</strong>.</p>
+        <p>Press <code>F12</code> or <code>Right Click > Inspect > Console</code> to see the results of the 100 conditional checks.</p>
+    </div>
+
+    <p>This file contains logic for:</p>
+    <ul>
+        <li>Basic Math Logic (Even/Odd, Positive/Negative)</li>
+        <li>Eligibility Checks (Voting, Marriage, Driving)</li>
+        <li>Security & Validation (Login, Passwords, OTP)</li>
+        <li>System Status (API, Server, Maintenance)</li>
+        <li>E-commerce Logic (Stock, Refunds, Shipping)</li>
+    </ul>
+</div>
+
+<script>
+    // ==========================================
+    // Batch 13: Fundamental Logic (101-110)
+    // ==========================================
+
+    // 101. Check number is even or odd
+    let n1 = 4;
+    if (n1 % 2 === 0) console.log("Task 101: Even"); else console.log("Task 101: Odd");
+
+    // 102. Check number is positive or negative
+    let n2 = -10;
+    if (n2 >= 0) console.log("Task 102: Positive"); else console.log("Task 102: Negative");
+
+    // 103. Find largest of two numbers
+    let a103 = 50, b103 = 30;
+    if (a103 > b103) console.log("Task 103: Larger is", a103); else console.log("Task 103: Larger is", b103);
+
+    // 104. Find smallest of two numbers
+    let x104 = 15, y104 = 25;
+    if (x104 < y104) console.log("Task 104: Smaller is", x104); else console.log("Task 104: Smaller is", y104);
+
+    // 105. Find largest of three numbers
+    let p105 = 10, q105 = 40, r105 = 20;
+    if (p105 >= q105 && p105 >= r105) console.log("Task 105:", p105);
+    else if (q105 >= p105 && q105 >= r105) console.log("Task 105:", q105);
+    else console.log("Task 105:", r105);
+
+    // 106. Grade calculation using if
+    let score106 = 82;
+    if (score106 >= 90) console.log("Task 106: Grade A");
+    else if (score106 >= 80) console.log("Task 106: Grade B");
+    else console.log("Task 106: Grade C");
+
+    // 107. Pass or fail logic
+    let mks107 = 35;
+    if (mks107 >= 40) console.log("Task 107: Passed"); else console.log("Task 107: Failed");
+
+    // 108. Age eligibility check
+    let age108 = 16;
+    if (age108 >= 18) console.log("Task 108: Eligible"); else console.log("Task 108: Not Eligible");
+
+    // 109. Voting eligibility
+    let voterAge109 = 20;
+    if (voterAge109 >= 18) console.log("Task 109: Can Vote"); else console.log("Task 109: Cannot Vote");
+
+    // 110. Login validation
+    let u110 = "user", pss110 = "123";
+    if (u110 === "user" && pss110 === "123") console.log("Task 110: Authorized"); else console.log("Task 110: Access Denied");
+
+
+    // ==========================================
+    // Batch 14: Character & Security Checks (111-125)
+    // ==========================================
+
+    // 111. Password validation
+    let pass1 = "secret", pass2 = "secret";
+    if (pass1 === pass2) console.log("Task 111: Validated");
+
+    // 112. Leap year check
+    let year112 = 2024;
+    if ((year112 % 4 === 0 && year112 % 100 !== 0) || (year112 % 400 === 0)) console.log("Task 112: Leap Year");
+
+    // 113. Vowel or consonant check
+    let char113 = 'e';
+    if ("aeiouAEIOU".includes(char113)) console.log("Task 113: Vowel");
+
+    // 114. Character is digit or alphabet
+    let val114 = '9';
+    if (!isNaN(val114)) console.log("Task 114: Digit"); else console.log("Task 114: Alphabet");
+
+    // 115. Check uppercase or lowercase
+    let ltr115 = 'A';
+    if (ltr115 === ltr115.toUpperCase()) console.log("Task 115: Uppercase");
+
+    // 116. Traffic signal logic
+    let light116 = "Green";
+    if (light116 === "Green") console.log("Task 116: Go");
+
+    // 117. ATM withdrawal validation
+    let bal117 = 500, withdr117 = 600;
+    if (withdr117 <= bal117) console.log("Task 117: Dispensing"); else console.log("Task 117: Overdraft");
+
+    // 118. Electricity bill slab
+    let units118 = 250;
+    if (units118 > 200) console.log("Task 118: Premium Slab");
+
+    // 119. Salary increment logic
+    let perf119 = "Good";
+    if (perf119 === "Excellent") console.log("Task 119: 20% Raise"); else console.log("Task 119: 10% Raise");
+
+    // 120. Bonus eligibility
+    let years120 = 5;
+    if (years120 >= 2) console.log("Task 120: Eligible for Bonus");
+
+    // 121. Discount eligibility
+    let coupon121 = "SAVE10";
+    if (coupon121 === "SAVE10") console.log("Task 121: Discount Applied");
+
+    // 122. Attendance eligibility
+    let percent122 = 85;
+    if (percent122 >= 75) console.log("Task 122: Eligible");
+
+    // 123. Exam eligibility
+    let clearedBacklogs123 = true;
+    if (clearedBacklogs123) console.log("Task 123: Eligible for Exam");
+
+    // 124. Weather condition message
+    let temp124 = 40;
+    if (temp124 > 35) console.log("Task 124: Extreme Heat");
+
+    // 125. Switch case calculator
+    let op125 = "*", v1_125 = 4, v2_125 = 5;
+    switch(op125) { case "*": console.log("Task 125:", v1_125 * v2_125); break; }
+
+
+    // ==========================================
+    // Batch 15: Selection & Status (126-140)
+    // ==========================================
+
+    // 126. Switch case day name
+    let dNum126 = 2;
+    switch(dNum126) { case 2: console.log("Task 126: Tuesday"); break; }
+
+    // 127. Switch case month name
+    let mNum127 = 12;
+    switch(mNum127) { case 12: console.log("Task 127: December"); break; }
+
+    // 128. Menu selection logic
+    let mCode128 = 3;
+    if (mCode128 === 3) console.log("Task 128: Pasta Selected");
+
+    // 129. Number range validation
+    let rangeVal129 = 150;
+    if (rangeVal129 > 100 && rangeVal129 < 200) console.log("Task 129: In Range");
+
+    // 130. Prime number check
+    let primeCheck130 = 11;
+    if (primeCheck130 % 2 !== 0) console.log("Task 130: Likely Prime");
+
+    // 131. Divisibility check
+    let dv131 = 21;
+    if (dv131 % 7 === 0) console.log("Task 131: Divisible by 7");
+
+    // 132. Student result classification
+    let marks132 = 75;
+    if (marks132 >= 70) console.log("Task 132: Distinction");
+
+    // 133. Insurance eligibility
+    let healthIssue133 = false;
+    if (!healthIssue133) console.log("Task 133: Low Premium");
+
+    // 134. Loan approval logic
+    let crScore134 = 780;
+    if (crScore134 > 750) console.log("Task 134: Loan Approved");
+
+    // 135. Tax slab calculation
+    let sal135 = 600000;
+    if (sal135 > 500000) console.log("Task 135: 10% Tax Slab");
+
+    // 136. Movie ticket pricing
+    let mType136 = "3D";
+    if (mType136 === "3D") console.log("Task 136: Premium Price");
+
+    // 137. Bus ticket pricing
+    let dist137 = 100;
+    if (dist137 > 50) console.log("Task 137: Long Distance Fare");
+
+    // 138. Hotel room tariff
+    let isSuite138 = true;
+    if (isSuite138) console.log("Task 138: Suite Tariff");
+
+    // 139. Weekend or weekday
+    let day139 = "Sunday";
+    if (day139 === "Saturday" || day139 === "Sunday") console.log("Task 139: Weekend");
+
+    // 140. Office working day check
+    let workDay140 = "Monday";
+    if (workDay140 !== "Sunday") console.log("Task 140: Working Day");
+
+
+    // ==========================================
+    // Batch 16: Eligibility & Identity (141-155)
+    // ==========================================
+
+    // 141. Shop open or closed
+    let time141 = 22;
+    if (time141 > 21) console.log("Task 141: Shop Closed");
+
+    // 142. Internet speed status
+    let speed142 = 2;
+    if (speed142 < 5) console.log("Task 142: Buffering...");
+
+    // 143. Power consumption category
+    let watts143 = 3000;
+    if (watts143 > 2500) console.log("Task 143: Industrial Usage");
+
+    // 144. Age category classification
+    let cAge144 = 5;
+    if (cAge144 < 12) console.log("Task 144: Child");
+
+    // 145. Height eligibility
+    let h145 = 180;
+    if (h145 >= 170) console.log("Task 145: Qualified");
+
+    // 146. Weight eligibility
+    let w146 = 40;
+    if (w146 < 45) console.log("Task 146: Underweight");
+
+    // 147. Blood donation eligibility
+    let bAge147 = 25, bWeight147 = 60;
+    if (bAge147 > 18 && bWeight147 > 50) console.log("Task 147: Eligible to Donate");
+
+    // 148. Marriage eligibility
+    let mAge148 = 24;
+    if (mAge148 >= 21) console.log("Task 148: Legal");
+
+    // 149. Driving license eligibility
+    let drAge149 = 18;
+    if (drAge149 >= 18) console.log("Task 149: Eligible");
+
+    // 150. Senior citizen check
+    let sAge150 = 65;
+    if (sAge150 >= 60) console.log("Task 150: Senior Citizen");
+
+    // 151. Child or adult check
+    let pAge151 = 30;
+    if (pAge151 >= 18) console.log("Task 151: Adult");
+
+    // 152. Gender-based message
+    let gender152 = "F";
+    if (gender152 === "F") console.log("Task 152: Hello Madam");
+
+    // 153. Temperature status
+    let t153 = 0;
+    if (t153 <= 0) console.log("Task 153: Freezing");
+
+    // 154. Exam grading system
+    let gMark154 = 55;
+    if (gMark154 >= 50) console.log("Task 154: Grade D");
+
+    // 155. Sports team selection
+    let skill155 = 9;
+    if (skill155 >= 8) console.log("Task 155: Selected for Team");
+
+
+    // ==========================================
+    // Batch 17: E-Commerce & Verification (156-175)
+    // ==========================================
+
+    // 156. Product availability check
+    let qty156 = 0;
+    if (qty156 === 0) console.log("Task 156: Out of Stock");
+
+    // 157. Stock availability
+    let stock157 = 100;
+    if (stock157 > 0) console.log("Task 157: In Stock");
+
+    // 158. Order status check
+    let oStatus158 = "Shipped";
+    if (oStatus158 === "Shipped") console.log("Task 158: Your order is on the way");
+
+    // 159. Payment success or failure
+    let payStatus159 = "Success";
+    if (payStatus159 === "Success") console.log("Task 159: Payment Confirmed");
+
+    // 160. Recharge validation
+    let planExp160 = true;
+    if (planExp160) console.log("Task 160: Recharge Required");
+
+    // 161. Mobile number validation
+    let mob161 = "1234567890";
+    if (mob161.length === 10) console.log("Task 161: Valid Mobile");
+
+    // 162. Email validation
+    let mail162 = "a@b.com";
+    if (mail162.includes("@")) console.log("Task 162: Valid Email Format");
+
+    // 163. Password strength check
+    let pw163 = "12345";
+    if (pw163.length < 8) console.log("Task 163: Weak Password");
+
+    // 164. OTP verification
+    let otpS164 = 1111, otpE164 = 1111;
+    if (otpS164 === otpE164) console.log("Task 164: OTP Verified");
+
+    // 165. CAPTCHA validation
+    let cap165 = "AbC", capIn165 = "AbC";
+    if (cap165 === capIn165) console.log("Task 165: Access Granted");
+
+    // 166. Booking confirmation
+    let isBooked166 = true;
+    if (isBooked166) console.log("Task 166: Reservation Confirmed");
+
+    // 167. Cancellation policy logic
+    let hoursLeft167 = 12;
+    if (hoursLeft167 < 24) console.log("Task 167: Cancellation Fees Apply");
+
+    // 168. Refund eligibility
+    let returnedInDays168 = 5;
+    if (returnedInDays168 <= 7) console.log("Task 168: Refund Eligible");
+
+    // 169. Penalty calculation
+    let late169 = true;
+    if (late169) console.log("Task 169: 50$ Penalty Added");
+
+    // 170. Fine calculation
+    let speedEx170 = 120;
+    if (speedEx170 > 100) console.log("Task 170: Fine: $100");
+
+    // 171. Parking fee calculation
+    let hr171 = 3;
+    if (hr171 > 2) console.log("Task 171: Extra Parking Fee");
+
+    // 172. Library membership check
+    let activeLib172 = true;
+    if (activeLib172) console.log("Task 172: Entry Allowed");
+
+    // 173. Membership expiry check
+    let expDate173 = new Date("2020-01-01");
+    if (expDate173 < new Date()) console.log("Task 173: Membership Expired");
+
+    // 174. Subscription status check
+    let isSub174 = false;
+    if (!isSub174) console.log("Task 174: Subscribe now!");
+
+    // 175. Account active or inactive
+    let accStatus175 = "Active";
+    if (accStatus175 === "Active") console.log("Task 175: Welcome Back");
+
+
+    // ==========================================
+    // Batch 18: System & File Validation (176-190)
+    // ==========================================
+
+    // 176. Server status check
+    let srv176 = "Down";
+    if (srv176 === "Down") console.log("Task 176: Offline for Maintenance");
+
+    // 177. API response validation
+    let code177 = 200;
+    if (code177 === 200) console.log("Task 177: API Success");
+
+    // 178. Maintenance mode check
+    let maint178 = true;
+    if (maint178) console.log("Task 178: System Unavailable");
+
+    // 179. Holiday check
+    let isHol179 = true;
+    if (isHol179) console.log("Task 179: Closed Today");
+
+    // 180. Festival offer logic
+    let fest180 = "Christmas";
+    if (fest180 === "Christmas") console.log("Task 180: Special 50% Off");
+
+    // 181. Sales target achievement
+    let target181 = 100, achieved181 = 110;
+    if (achieved181 >= target181) console.log("Task 181: Target Met");
+
+    // 182. Employee appraisal logic
+    let rating182 = 5;
+    if (rating182 >= 4) console.log("Task 182: Promotion Eligible");
+
+    // 183. Project completion status
+    let progress183 = 100;
+    if (progress183 === 100) console.log("Task 183: Project Finished");
+
+    // 184. Task priority check
+    let priority184 = "High";
+    if (priority184 === "High") console.log("Task 184: Urgent Task");
+
+    // 185. Error handling message
+    let err185 = true;
+    if (err185) console.log("Task 185: Something went wrong");
+
+    // 186. User role check
+    let role186 = "Admin";
+    if (role186 === "Admin") console.log("Task 186: Full Privileges");
+
+    // 187. Admin access validation
+    let isAdmin187 = false;
+    if (!isAdmin187) console.log("Task 187: Restricted Access");
+
+    // 188. Page access control
+    let loggedIn188 = false;
+    if (!loggedIn188) console.log("Task 188: Please Login");
+
+    // 189. File upload validation
+    let fileName189 = "test.txt";
+    if (fileName189 !== "") console.log("Task 189: File selected");
+
+    // 190. File size validation
+    let size190 = 15; //MB
+    if (size190 > 10) console.log("Task 190: File too large");
+
+
+    // ==========================================
+    // Batch 19: Security & Final Confirmations (191-200)
+    // ==========================================
+
+    // 191. Image format validation
+    let ext191 = "png";
+    if (ext191 === "jpg" || ext191 === "png") console.log("Task 191: Valid Format");
+
+    // 192. Video duration validation
+    let dur192 = 70; // mins
+    if (dur192 > 60) console.log("Task 192: Too long for free tier");
+
+    // 193. Audio length validation
+    let audLen193 = 30; // secs
+    if (audLen193 < 60) console.log("Task 193: Short clip");
+
+    // 194. Quiz result logic
+    let qScore194 = 8;
+    if (qScore194 >= 5) console.log("Task 194: Quiz Passed");
+
+    // 195. Test retry logic
+    let attempts195 = 3;
+    if (attempts195 < 5) console.log("Task 195: You can retry");
+
+    // 196. Attempt limit validation
+    let maxTry196 = 5, currentTry196 = 5;
+    if (currentTry196 >= maxTry196) console.log("Task 196: Limit Reached");
+
+    // 197. Login attempt check
+    let fails197 = 4;
+    if (fails197 >= 3) console.log("Task 197: Account Warning");
+
+    // 198. Account lock logic
+    let lock198 = true;
+    if (lock198) console.log("Task 198: Account Locked for Security");
+
+    // 199. Password expiry check
+    let daysOld199 = 95;
+    if (daysOld199 > 90) console.log("Task 199: Update Password");
+
+    // 200. Logout confirmation
+    let logoutClicked200 = true;
+    if (logoutClicked200) console.log("Task 200: Logout Prompt Displayed");
+
+</script>
+
+</body>
+</html> 
